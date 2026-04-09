@@ -3,20 +3,20 @@ const cors = require("cors");
 
 const app = express();
 
-// ✅ Middleware
+
 app.use(cors());
 app.use(express.json());
 
-// ✅ Routes
+
 const notesRoutes = require("./routes/notesRoutes");
 app.use("/notes", notesRoutes);
 
-// ✅ Default route
+
 app.get("/", (req, res) => {
   res.send("Notes API is running...");
 });
 
-// ✅ Start server
+
 const PORT = 5000;
 
 app.listen(PORT, () => {

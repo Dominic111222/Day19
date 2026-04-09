@@ -19,7 +19,7 @@ exports.getNoteById = async (req, res) => {
 };
 
 exports.addNote = async (req, res) => {
-  const { title, status, date, time } = req.body;
+ const { title, status, date, time, priority } = req.body;
 
   if (!title || !status || !time) {
     return res.status(400).json({ message: "Fields required" });
@@ -30,7 +30,8 @@ exports.addNote = async (req, res) => {
   title,
   status,
   date,        
-  time,        
+  time,
+  priority,        
   completed: false
 };
 
